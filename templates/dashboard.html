@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — FinanceAI{% endblock %}
+{% block content %}
+<div class="main-container">
+  <div class="page-header">
+    <h1>📊 Financial Dashboard</h1>
+    <p>Your money, at a glance</p>
+  </div>
+
+  {% if summary %}
+  <div class="stats-grid">
+    <div class="stat-card income">
+      <div class="stat-label">Total Income</div>
+      <div class="stat-value">${{ summary.total_income }}</div>
+    </div>
+    <div class="stat-card expenses">
+      <div class="stat-label">Total Expenses</div>
+      <div class="stat-value">${{ summary.total_expenses }}</div>
+    </div>
+    <div class="stat-card savings">
+      <div class="stat-label">Savings</div>
+      <div class="stat-value">${{ summary.savings }}</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>📈 Spending by Category</h2>
+      {% if plot %}
+        <img src="{{ plot }}" alt="Spending Chart" class="chart-img"/>
+      {% else %}
+        <p class="muted">No category data available in your CSV.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>💰 Set Monthly Budget</h2>
+      <form method="POST">
+        <div class="form-group">
+          <label for="budget">Budget Amount ($)</label>
+          <input type="number" id="budget" name="budget" placeholder="e.g. 2000" min="0" step="0.01" value="{{ budget or '' }}" required/>
+        </div>
+        <button class="btn btn-primary" type="submit">Set Budget</button>
+      </form>
+      {% if budget_message %}
+        <div class="budget-message {% if '⚠️' in budget_message %}msg-warning{% else %}msg-success{% endif %}">
+          {{ budget_message }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h2>🗂️ Transaction Preview (first 10 rows)</h2>
+    <div class="table-wrapper">
+      {{ data|safe }}
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:24px;">
+    <a href="{{ url_for('chat') }}"><button class="btn btn-primary btn-large">🤖 Ask AI About Your Finances</button></a>
+  </div>
+</div>
+{% endblock %}

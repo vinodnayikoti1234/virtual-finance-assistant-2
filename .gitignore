@@ -1,0 +1,11 @@
+# SECRET - never commit these
+.env
+instance/
+__pycache__/
+*.pyc
+*.pyo
+uploads/
+venv/
+.venv/
+*.db
+.DS_Store

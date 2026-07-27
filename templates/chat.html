@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}AI Chatbot — FinanceAI{% endblock %}
+{% block content %}
+<div class="main-container">
+  <div class="page-header">
+    <h1>🤖 Finance AI Chatbot</h1>
+    <p>Ask anything about your financial data</p>
+  </div>
+
+  <div class="card chat-card">
+
+    <div class="chat-suggestions">
+      <p class="suggestions-label">Try asking:</p>
+      <div class="suggestion-chips">
+        <button class="chip" onclick="fillInput(this)">How are my finances?</button>
+        <button class="chip" onclick="fillInput(this)">Where am I spending the most?</button>
+        <button class="chip" onclick="fillInput(this)">How can I save more money?</button>
+        <button class="chip" onclick="fillInput(this)">Am I within my budget?</button>
+      </div>
+    </div>
+
+    {% if user_input and chat_response %}
+    <div class="chat-window">
+      <div class="chat-bubble user-bubble">
+        <span class="bubble-label">You</span>
+        <p>{{ user_input }}</p>
+      </div>
+      <div class="chat-bubble bot-bubble">
+        <span class="bubble-label">FinanceAI</span>
+        <p>{{ chat_response }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <form method="POST" class="chat-form">
+      <input type="text" id="user_input" name="user_input" placeholder="Ask about your finances..." required autocomplete="off"/>
+      <button class="btn btn-primary" type="submit">Ask</button>
+    </form>
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <a href="{{ url_for('dashboard') }}"><button class="btn btn-secondary">← Back to Dashboard</button></a>
+  </div>
+</div>
+
+<script>
+function fillInput(btn) {
+  document.getElementById('user_input').value = btn.textContent;
+}
+</script>
+{% endblock %}
